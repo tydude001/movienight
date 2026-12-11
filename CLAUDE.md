@@ -74,6 +74,18 @@ just changed files like a pre-push hook does. The Pytest step sets
 `TMPDIR=/dev/shm` (the suite makes a temp SQLite DB per test, and on a slow disk
 that dominates the run); don't drop it, and give any new suite the same.
 
+## Standing decisions
+
+- **Letterboxd scores are read only if switched on — do not flip the default.**
+  Settled 2026-07-26 when the film detail card shipped. Letterboxd has
+  no public API, so a per-film average can only come from reading the public film
+  page, and their terms of use prohibit automated access outright ("you must not
+  employ any robot, spider, scraper… to access any portion of the Service") even
+  though `robots.txt` permits `/film/` and `/tmdb/`. The owner chose opt-in, so
+  `LETTERBOXD_SCORES` ships `0` and a test pins the field default. The card's
+  other scores (Rotten Tomatoes, IMDb, Metacritic via OMDb; TMDb) are sanctioned
+  APIs and unaffected.
+
 ## Don't
 
 - **Never commit** `.env` (Plex token, TMDb key) or `data/` (db + imports). They're git-ignored.
