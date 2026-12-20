@@ -29,7 +29,7 @@
 - `data/` — SQLite (`watch.db`) + `imports/` (Letterboxd export ZIPs). **Git-ignored.**
 - `scripts/`, `Dockerfile`, `docker-compose.yml`, `requirements.txt`.
 - `tests/` — `pytest` over the pure logic (taste, picker, tmdb resolver via mock transport, plex GUID extraction) plus `test_routes.py`, which renders the detail card through a `TestClient` because Jinja errors only surface at render time. Each test uses a throwaway temp SQLite DB (`conftest.py`); no network, no real `data/`. App deps live only in Docker, so tests run from a local `.venv` (git-ignored): `.venv/bin/pip install -r requirements.txt -r requirements-dev.txt`, then `.venv/bin/python -m pytest`. A Stop hook gates turn-end on that same suite (`.claude/test-command`), so a turn cannot end red locally and then fail in CI.
-- Docs: `README.md`, `docs/deploy.md`; `docs/COMPETITORS.md` surveys the open-source alternatives, read from source.
+- Docs: `README.md`, `docs/deploy.md`; `docs/COMPETITORS.md` surveys the alternatives: open-source ones read from source, hosted ones from public pages only.
 
 ## Conventions
 
