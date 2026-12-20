@@ -14,7 +14,9 @@ past its one entry, Nostalgex (read 2026-10-12).
 Each project was cloned shallow (`--depth 50`) and its source was read before
 its README. Nothing was built or run. **[claim]** marks a project's own
 statement that was not confirmed in its source. "Read" is the commit that was
-read. A verdict is one of three: *competitor* (same job, at least partly),
+read. A hosted service with no source (§ Hosted services) is read from
+its public pages only and used as a normal user would; nothing is traced,
+scraped or reverse-engineered, so every mechanism claim there is **[claim]**. A verdict is one of three: *competitor* (same job, at least partly),
 *adjacent* (shares a piece of the pipeline) and *not a competitor*.
 
 ## Where movienight stands (2026-10-18)
@@ -66,6 +68,7 @@ for the same terms-of-use reason; off, the watchlist comes from the export.
 | [voterr](#voterr) | 0 | group votes | group | — | Plex (via Overseerr) | not a competitor |
 | [Blendboxd](#blendboxd) | 1 | overlap % | yes | scrapes | — | not a competitor |
 | [Seerr](#seerr) | 12,931 | — (requests) | per user | — | Plex / Jellyfin | not a competitor (get-list analogue) |
+| [Moonplex](#moonplex) | — (hosted) | LLM over a ~12k catalogue | no sign of one | diary import via API.SH | — | adjacent |
 
 ## Group pickers over a media server
 
@@ -546,6 +549,45 @@ Neither one covers the other.
 
 **Verdict.** Not a competitor, and it has nothing to run.
 
+## Hosted services
+
+### Moonplex
+
+[moonplex.app](https://moonplex.app/), run by Vora AI Inc. (Toronto). Closed
+source, in beta. Read 2026-12-20 from its home, `/sources`, `/terms` and
+`/privacy` pages (terms and privacy dated 2026-12-08). Not signed into.
+
+**What it is.** A one-person AI film recommender. You say "what kind of night
+it is" and it picks a short list from "nearly 12,000" films, each with a
+reason. **[claim]** It learns from what you mark watched and how it went.
+Taste comes from a Letterboxd diary import or rating a few films; the
+username import goes through API.SH, a third-party service that "retrieves
+public Letterboxd history". Picks are made by OpenAI and Anthropic models.
+Film facts, story setups and images come from open community databases
+(CC0 and CC BY-SA 4.0, credited on its `/sources` page), TV data from TVmaze;
+TMDb is not credited. Supabase holds accounts, ratings and conversations; Railway hosts
+it; Stripe takes payment.
+
+**Pricing.** Pay-per-use credit: CAD$0.50 free on signup, top-ups CAD$5 at a
+time.
+
+**Terms.** "Please don't scrape the service, automate requests, try to get
+around credit charges, resell access…" No clause on reverse engineering.
+Ontario law.
+
+**Compared with movienight.** Same "what tonight" question, other answer. Its
+candidates are its own catalogue, not your watchlist; nothing narrows to a
+media server; its public pages show no two-person or pair mode. The reason per
+pick is its closest overlap: movienight's `Scorer.explain()` reads the score
+it explains, while an LLM's reason is not tied to a number. Its night-mood
+prompt has no movienight analogue; the Tonight filters are the nearest.
+
+**Borrowable.** A free-text mood for the night, mapped onto the existing
+filters, would be new. Its Letterboxd route (a scraping intermediary) is the
+opposite of movienight's export-only default and is not one to copy.
+
+**Verdict.** Adjacent.
+
 ## Borrowable, in short
 
 These were checked against movienight's code on 2026-10-18. This is evidence,
@@ -593,4 +635,6 @@ Looked at and skipped:
   (covered by the two sync entries); CrossWatch (watch-state sync);
   Jellystat and Tracearr (server stats); navilg/media-stack (an *arr compose
   bundle); stremio-letterboxd-addon, letterboxd-rss and the JustWatch tools.
+- **Hosted, read from public pages only:** moonplex.app (2026-12-20, see
+  § Hosted services).
 - **No source:** watchlistmatch.com (hosted, ranks by average rating).
